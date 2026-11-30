@@ -15,6 +15,7 @@ For feature-specific context, check the relevant docs linked from RESEARCH.md.
 
 - **Read official docs first.** Before using any package, library, or tool -- read its official documentation. Not your training data, not your memory. The actual docs.
 - **docs/TODO.md is where all todos live.** Update all TODOS and keep theme here to work on them after finishing a main task.
+- **NEVER commit secrets.** No API keys, tokens, passwords, or credentials in code. Use environment variables and .env files (which are gitignored). If you find a hardcoded secret, flag it as a [Security] TODO immediately.
 - **Follow STYLEGUIDE.md** for all UI changes -- colors, typography, component patterns.
 - **Follow API.md conventions** for all endpoint changes.
 - **New package?** Follow the 3-stage pipeline in docs/research/RESEARCH.md: Research -> Analysis doc -> Deployment doc.
@@ -29,13 +30,12 @@ For feature-specific context, check the relevant docs linked from RESEARCH.md.
 
 ## After Completing a Feature
 
-Follow the 6-step doc update checklist in README.md:
+Follow the 5-step doc update checklist in README.md:
 
 1. **README.md** -- Tech Stack, Project Structure, Architecture Notes, Development Progress
 2. **PROGRESS.md** -- Check off completed items
 3. **TODO.md** -- when finding TODOs already completed
 4. **API.md** -- If endpoints were added, changed, or removed
 5. **docs/research/RESEARCH.md** -- If new analysis or deployment docs were created
-6. **Relevant deployment doc** in docs/research/ -- Update status, known issues
 
 This is not optional. Do it before considering a feature "done".

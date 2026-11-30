@@ -100,7 +100,6 @@ Before coding, read this and all documents. New library/package? Check docs/rese
 3. **[TODO.md](docs/TODO.md)** -- when finding TODOs already completed
 4. **[API.md](docs/API.md)** -- If endpoints were added, changed, or removed
 5. **[docs/research/RESEARCH.md](docs/research/RESEARCH.md)** -- If new analysis or deployment docs were created, update the tables
-6. **Relevant deployment doc** in docs/research/ -- Update status, add known issues, troubleshooting
 
 This is not optional. Context gets compressed, memory gets lost, sessions end. The docs are the only thing that survives. Update them before you consider a feature "done".
 

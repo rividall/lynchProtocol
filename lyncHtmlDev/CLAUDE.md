@@ -13,6 +13,7 @@ Read these docs in order before writing code:
 
 - **Read official docs first.** Before using any CSS framework, JS library, or tool -- read its official documentation. Not your training data, not your memory. The actual docs.
 - **docs/TODO.md is where all todos live.** Update all TODOS and keep theme here to work on them after finishing a main task.
+- **NEVER commit secrets.** No API keys, tokens, passwords, or credentials in code. Use environment variables and .env files (which are gitignored). If you find a hardcoded secret, flag it as a [Security] TODO immediately.
 - **Follow STYLEGUIDE.md** for all visual changes -- colors, typography, spacing, component patterns. Consistency is non-negotiable.
 - **Do NOT run ANY git commands unless explicitly asked**
 

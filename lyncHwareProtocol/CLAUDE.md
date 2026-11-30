@@ -19,6 +19,7 @@ For component-specific context, check the relevant docs linked from RESEARCH.md.
 - **Follow ARCHITECTURE.md** for all system design decisions -- process boundaries, threading model, state transitions.
 - **Follow HARDWARE.md** for all pin assignments and wiring. Never assume a pin is free. Check the doc.
 - **New component or library?** Follow the 3-stage pipeline in docs/research/RESEARCH.md: Research -> Analysis doc -> Integration doc.
+- **NEVER commit secrets.** No API keys, tokens, WiFi passwords, or credentials in code. Keep them in a config file that is gitignored. If you find a hardcoded secret, flag it as a [Security] TODO immediately.
 - **Do NOT run git commands** (commit, push, etc.) unless the user explicitly asks.
 - **Hardware safety first.** Never skip validation of sensor readings. Never ignore power thresholds. Never write code that could leave hardware in an unsafe state (motors running, heaters on, batteries overcharging).
 - **Embedded constraints matter.** Consider RAM, CPU, storage, and power consumption in every decision. Avoid heavyweight frameworks. Prefer direct hardware access over abstraction layers unless there's a strong reason.

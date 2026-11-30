@@ -8,7 +8,10 @@
 
 ## Overview
 
-{{PROJECT_NAME}} API is a RESTful API built with {{BACKEND_FRAMEWORK}}. All routes are prefixed with `/api/v1/`.
+{{PROJECT_NAME}} API is a RESTful API built with {{BACKEND_FRAMEWORK}}. It has two surfaces:
+
+- **User API** — all routes under `/api/v1/`. Requires JWT Bearer token. Used by the frontend.
+- **Admin API** — all routes under `/admin/`. Requires `X-Admin-Key` header. Used by an external admin panel.
 
 **Current Status:** {{ENDPOINT_COUNT}} endpoints across {{DOMAIN_COUNT}} domains
 
@@ -20,9 +23,11 @@
 
 <!--
   List your API domains here. Examples:
-  1. [Auth](#auth-apiv1auth) - Authentication & account management
-  2. [Users](#users-apiv1users) - User profiles & management
-  3. [Health](#health) - Health check
+  1. [Health](#health) - Health check
+  2. [Auth](#auth-apiv1auth) - Authentication & account management
+  3. [Users](#users-apiv1users) - User profiles & management
+  4. [Admin — Users](#admin--users) - Admin user management
+  5. [Admin — Workspaces](#admin--workspaces) - Admin workspace management
 -->
 
 ---
@@ -141,6 +146,132 @@ All error responses follow this format:
 ## Future Endpoints (Planned)
 
 See [PROGRESS.md](PROGRESS.md) for upcoming API features by phase.
+
+---
+
+## Database Schema
+
+<!--
+  Document all tables here. Keep this in sync with the SQLAlchemy models.
+  This is the primary reference for an admin panel when building connectors — do not skip it.
+
+  Standard tables every app must have (required for admin panel integration):
+
+  ### `workspaces`
+  | Column | Type | Notes |
+  |--------|------|-------|
+  | `id` | integer PK | auto-increment |
+  | `name` | varchar(100) | display name |
+  | `created_at` | timestamptz | auto-set |
+
+  ### `users`
+  | Column | Type | Notes |
+  |--------|------|-------|
+  | `id` | integer PK | auto-increment |
+  | `email` | varchar(255) unique | login credential |
+  | `username` | varchar(100) | display name |
+  | `hashed_password` | varchar(255) | bcrypt — never exposed by API |
+  | `workspace_id` | integer FK → workspaces.id | active workspace, nullable |
+  | `created_at` | timestamptz | auto-set |
+
+  ### `user_workspaces` (junction)
+  | Column | Type | Notes |
+  |--------|------|-------|
+  | `user_id` | integer FK → users.id | composite PK, CASCADE on delete |
+  | `workspace_id` | integer FK → workspaces.id | composite PK, CASCADE on delete |
+
+  Then document all app-specific tables below in the same format.
+-->
+
+---
+
+## Admin — Users
+
+All admin endpoints are under `/admin/` (no `/api/v1/` prefix) and require:
+```
+X-Admin-Key: <ADMIN_API_KEY from .env>
+```
+
+Generate a key: `openssl rand -hex 32`. Add to `.env` as `ADMIN_API_KEY=...`, then rebuild. Set the same value in the admin panel's `.env`.
+
+| Method   | Endpoint | Description |
+|----------|----------|-------------|
+| `GET`    | `/admin/users` | List all users with workspace memberships |
+| `POST`   | `/admin/users` | Create user |
+| `DELETE` | `/admin/users/:id` | Delete user and their content |
+
+**Create user body:**
+```json
+{
+  "email": "user@example.com",
+  "username": "Alice",
+  "password": "plaintext_password",
+  "workspace_id": 1
+}
+```
+`workspace_id` is optional — omit to auto-create a personal workspace. Password is bcrypt-hashed server-side.
+
+**List users response:**
+```json
+[
+  {
+    "id": 1,
+    "email": "user@example.com",
+    "username": "Alice",
+    "workspace_id": 1,
+    "workspaces": [
+      { "id": 1, "name": "Alice's workspace" }
+    ]
+  }
+]
+```
+
+---
+
+## Admin — Workspaces
+
+| Method   | Endpoint | Description |
+|----------|----------|-------------|
+| `GET`    | `/admin/workspaces` | List all workspaces with members |
+| `POST`   | `/admin/workspaces` | Create empty workspace |
+| `DELETE` | `/admin/workspaces/:id` | Delete workspace |
+| `POST`   | `/admin/workspaces/:id/members` | Add member by email |
+| `DELETE` | `/admin/workspaces/:id/members/:user_id` | Remove member |
+
+**Create workspace body:**
+```json
+{ "name": "Shared workspace" }
+```
+
+**Delete workspace:** removes all memberships (cascade), sets `workspace_id = NULL` for any user whose active workspace was this one.
+
+**List workspaces response:**
+```json
+[
+  {
+    "id": 1,
+    "name": "Alice's workspace",
+    "members": [
+      { "id": 1, "email": "user@example.com", "username": "Alice" }
+    ]
+  }
+]
+```
+
+**Typical workflow — add a new user:**
+```bash
+# 1. Create user (personal workspace auto-created)
+curl -X POST http://localhost:{{BACKEND_PORT}}/admin/users \
+  -H "X-Admin-Key: your_key" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"alice@example.com","username":"Alice","password":"temp_pass"}'
+
+# 2. Add to shared workspace if needed
+curl -X POST http://localhost:{{BACKEND_PORT}}/admin/workspaces/1/members \
+  -H "X-Admin-Key: your_key" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"alice@example.com"}'
+```
 
 ---
 
