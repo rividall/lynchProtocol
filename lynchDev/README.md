@@ -28,6 +28,7 @@
 ├── frontend/
 │   ├── ...
 ├── docs/
+│   ├── DECISIONS.md             # Every decision with its reason and the alternatives
 │   ├── API.md                   # Complete API endpoint reference
 │   ├── TODO.md                  # Future features & pending tasks
 │   ├── PROGRESS.md              # Implementation progress checklist
@@ -85,6 +86,7 @@ All documentation starts on this README and lives in .md files for robustness. Y
 
 Before coding, read this and all documents. New library/package? Check docs/research/. New feature? Update PROGRESS.md and flag any open items to the user. Setup or deployment changes? Create or update a -deployment.md file in docs/research/. API change? Update API.md. UI changes? Follow STYLEGUIDE.md patterns.
 
+- [DECISIONS.md](docs/DECISIONS.md) -- Every decision with its reason and the alternatives that lost. Product, logic, design and process decisions as well as technical ones. Open decisions wait in TODO.md until the project owner picks.
 - [API.md](docs/API.md) -- Complete API endpoint reference
 - [STYLEGUIDE.md](docs/STYLEGUIDE.md) -- Colors, typography, component patterns
 - [PROGRESS.md](docs/PROGRESS.md) -- What's built, what's next. Go-to place to track all features developed and in development.
@@ -98,8 +100,9 @@ Before coding, read this and all documents. New library/package? Check docs/rese
 1. **README.md** -- Tech Stack table, Project Structure tree, Architecture Notes, Development Progress
 2. **[PROGRESS.md](docs/PROGRESS.md)** -- Check off completed items, add new sub-items if needed
 3. **[TODO.md](docs/TODO.md)** -- when finding TODOs already completed
-4. **[API.md](docs/API.md)** -- If endpoints were added, changed, or removed
-5. **[docs/research/RESEARCH.md](docs/research/RESEARCH.md)** -- If new analysis or deployment docs were created, update the tables
+4. **[DECISIONS.md](docs/DECISIONS.md)** -- If a decision was taken or changed. A changed decision keeps its earlier version in DECISIONS-HISTORY.md
+5. **[API.md](docs/API.md)** -- If endpoints were added, changed, or removed
+6. **[docs/research/RESEARCH.md](docs/research/RESEARCH.md)** -- If new analysis or deployment docs were created, update the tables
 
 This is not optional. Context gets compressed, memory gets lost, sessions end. The docs are the only thing that survives. Update them before you consider a feature "done".
 

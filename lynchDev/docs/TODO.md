@@ -9,6 +9,22 @@ Whenever visiting this page to look for info on how to perform a task, remember 
 
 ---
 
+## Open decisions
+
+<!--
+  Questions that need an answer from the project owner before work can rely on them.
+  Each one has a fixed number, a short description and numbered options. Mark an option "proposed"
+  when someone put it forward. When the project owner picks, the decision moves to DECISIONS.md
+  as an entry and leaves this list.
+
+  ### 1. Short title of the question
+  What is open, and what depends on it.
+  1. First option, with its cost or effect.
+  2. Second option. Proposed.
+-->
+
+---
+
 ## Pending
 
 <!--

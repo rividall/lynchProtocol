@@ -7,9 +7,10 @@ Read these docs in order before writing code:
 1. **README.md** -- Hardware platform, peripherals, software stack, project structure, doc update checklist
 2. **docs/ARCHITECTURE.md** -- Process model, threading, state machine, hardware abstraction, power management. **Read this before making ANY design decision.**
 3. **docs/HARDWARE.md** -- Pin assignments, wiring, BOM, interface protocols. **Read this before touching ANY hardware-facing code.**
-4. **docs/TODO.md** -- Known issues & technical notes. Update when finding completed TODOs.
-5. **docs/PROGRESS.md** -- What's built, what's in progress
-6. **docs/research/RESEARCH.md** -- Index of all research & analysis docs
+4. **docs/DECISIONS.md** -- Every decision with its reason and the alternatives. A settled item stays settled until the project owner reopens it.
+5. **docs/TODO.md** -- Open decisions, known issues & technical notes. Update when finding completed TODOs.
+6. **docs/PROGRESS.md** -- What's built, what's in progress
+7. **docs/research/RESEARCH.md** -- Index of all research & analysis docs
 
 For component-specific context, check the relevant docs linked from RESEARCH.md.
 
@@ -19,6 +20,8 @@ For component-specific context, check the relevant docs linked from RESEARCH.md.
 - **Follow ARCHITECTURE.md** for all system design decisions -- process boundaries, threading model, state transitions.
 - **Follow HARDWARE.md** for all pin assignments and wiring. Never assume a pin is free. Check the doc.
 - **New component or library?** Follow the 3-stage pipeline in docs/research/RESEARCH.md: Research -> Analysis doc -> Integration doc.
+- **docs/DECISIONS.md is where all decisions live.** A recommendation is a proposal until the project owner agrees to it. Until then it stays in docs/TODO.md as an open decision with numbered options. A settled decision stays settled until the project owner reopens it. An entry marked "Inferred, unconfirmed" is checked with the project owner before work that depends on it.
+- **A changed decision keeps its earlier version.** Before rewriting an entry in docs/DECISIONS.md, copy it as it stands to docs/DECISIONS-HISTORY.md, with the dates it was in force and the reason for the change. Then rewrite the entry under the same number.
 - **NEVER commit secrets.** No API keys, tokens, WiFi passwords, or credentials in code. Keep them in a config file that is gitignored. If you find a hardcoded secret, flag it as a [Security] TODO immediately.
 - **Do NOT run git commands** (commit, push, etc.) unless the user explicitly asks.
 - **Hardware safety first.** Never skip validation of sensor readings. Never ignore power thresholds. Never write code that could leave hardware in an unsafe state (motors running, heaters on, batteries overcharging).
@@ -35,13 +38,14 @@ For component-specific context, check the relevant docs linked from RESEARCH.md.
 
 ## After Completing a Feature
 
-Follow the 6-step doc update checklist in README.md:
+Follow the 7-step doc update checklist in README.md:
 
 1. **README.md** -- Hardware Platform, Peripherals, Software Stack, Project Structure, Architecture Notes, Development Progress
 2. **PROGRESS.md** -- Check off completed items
 3. **TODO.md** -- Update pending TODOs, check off completed ones
-4. **ARCHITECTURE.md** -- If process model, state machine, threading, or system design changed
-5. **HARDWARE.md** -- If wiring, peripherals, pin assignments, or BOM changed
-6. **docs/research/RESEARCH.md** -- If new analysis docs were created
+4. **DECISIONS.md** -- If a decision was taken or changed
+5. **ARCHITECTURE.md** -- If process model, state machine, threading, or system design changed
+6. **HARDWARE.md** -- If wiring, peripherals, pin assignments, or BOM changed
+7. **docs/research/RESEARCH.md** -- If new analysis docs were created
 
 This is not optional. Do it before considering a feature "done".

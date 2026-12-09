@@ -71,6 +71,7 @@
 ├── docs/
 │   ├── ARCHITECTURE.md      # System architecture, process model, threading
 │   ├── HARDWARE.md          # Pin assignments, wiring diagrams, BOM
+│   ├── DECISIONS.md         # Every decision with its reason and the alternatives
 │   ├── TODO.md              # Future features & pending tasks
 │   ├── PROGRESS.md          # Implementation progress checklist
 │   └── research/            # Component research & analysis
@@ -122,6 +123,7 @@ Before coding, read this and all documents. New component or library? Check docs
 
 - [ARCHITECTURE.md](docs/ARCHITECTURE.md) -- System design: process model, threading, state machine, hardware abstraction, power management, boot sequence
 - [HARDWARE.md](docs/HARDWARE.md) -- Bill of materials, pin assignments, wiring diagrams, interface protocols, hardware configuration
+- [DECISIONS.md](docs/DECISIONS.md) -- Every decision with its reason and the alternatives that lost: the board and parts, power, behavior, process. Open decisions wait in TODO.md until the project owner picks.
 - [PROGRESS.md](docs/PROGRESS.md) -- What's built, what's next. Go-to place to track all features developed and in development.
 - [TODO.md](docs/TODO.md) -- Future features and pending tasks. All TODOs must be added here always, no questions asked. We do not trust AI context. It gets shrunk at weird intervals, and we don't trust it retains all TODOs. So just document it there.
 - [Package Research Guide](docs/research/RESEARCH.md) -- Index of all research, analysis & deployment docs. Explains the 3-stage pipeline (research -> analysis -> deployment) and how to evaluate components and libraries.
@@ -131,9 +133,10 @@ Before coding, read this and all documents. New component or library? Check docs
 1. **README.md** -- Hardware Platform table, Peripherals table, Software Stack, Project Structure, Architecture Notes, Development Progress
 2. **[PROGRESS.md](docs/PROGRESS.md)** -- Check off completed items, add new sub-items if needed
 3. **[TODO.md](docs/TODO.md)** -- Update pending TODOs, check off completed ones
-4. **[ARCHITECTURE.md](docs/ARCHITECTURE.md)** -- If process model, state machine, threading, or system design changed
-5. **[HARDWARE.md](docs/HARDWARE.md)** -- If wiring, peripherals, pin assignments, or BOM changed
-6. **[docs/research/RESEARCH.md](docs/research/RESEARCH.md)** -- If new analysis docs were created, update the tables
+4. **[DECISIONS.md](docs/DECISIONS.md)** -- If a decision was taken or changed. A changed decision keeps its earlier version in DECISIONS-HISTORY.md
+5. **[ARCHITECTURE.md](docs/ARCHITECTURE.md)** -- If process model, state machine, threading, or system design changed
+6. **[HARDWARE.md](docs/HARDWARE.md)** -- If wiring, peripherals, pin assignments, or BOM changed
+7. **[docs/research/RESEARCH.md](docs/research/RESEARCH.md)** -- If new analysis docs were created, update the tables
 
 This is not optional. Context gets compressed, memory gets lost, sessions end. The docs are the only thing that survives. Update them before you consider a feature "done".
 
