@@ -10,12 +10,14 @@ If this saves you time, a star helps others find it. Problems or ideas: open an 
 
 You need Claude with custom skills: the Claude desktop app (Cowork), claude.ai, or Claude Code. You don't need to clone this repo. The skills fetch the templates from it when they run.
 
-**1. Download the skill file you need from this repo (or both)**
+**1. Download the skill file you need (or both)**
 
 | You want to... | Download |
 |----------------|----------|
-| Start a new project (web app, plain website or hardware) | `lynch-project-scaffolder.skill` |
-| Add the docs to a project that already exists | `context-engineer.skill` |
+| Start a new project (web app, plain website or hardware) | [lynch-project-scaffolder.skill](https://github.com/rividall/lynchProtocol/releases/latest/download/lynch-project-scaffolder.skill) |
+| Add the docs to a project that already exists | [context-engineer.skill](https://github.com/rividall/lynchProtocol/releases/latest/download/context-engineer.skill) |
+
+These links always fetch the latest release. Earlier versions and the notes for each one are on the [Releases page](https://github.com/rividall/lynchProtocol/releases).
 
 **2. Install it** (the steps are the same for either skill)
 
