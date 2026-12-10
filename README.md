@@ -10,20 +10,21 @@ If this saves you time, a star helps others find it. Problems or ideas: open an 
 
 You need Claude with custom skills: the Claude desktop app (Cowork), claude.ai, or Claude Code. You don't need to clone this repo. The skills fetch the templates from it when they run.
 
-**1. Download one skill file from this repo**
+**1. Download the skill file you need from this repo (or both)**
 
 | You want to... | Download |
 |----------------|----------|
 | Start a new project (web app, plain website or hardware) | `lynch-project-scaffolder.skill` |
 | Add the docs to a project that already exists | `context-engineer.skill` |
 
-**2. Install it**
+**2. Install it** (the steps are the same for either skill)
 
 - **Claude desktop app or claude.ai:** go to Customize > Skills, click "+", choose "Create skill", then "Upload a skill", and pick the file. A `.skill` file is a ZIP archive, so if the upload only accepts `.zip`, rename it. Menu names change over time: [Anthropic's guide to skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) has the current steps.
-- **Claude Code:** unzip it into your skills folder. Use `~/.claude/skills/` for all your projects, or `.claude/skills/` inside one project:
+- **Claude Code:** unzip it into your skills folder. Use `~/.claude/skills/` for all your projects, or `.claude/skills/` inside one project. Run the line for the skill you downloaded, or both:
 
   ```bash
   unzip lynch-project-scaffolder.skill -d ~/.claude/skills/
+  unzip context-engineer.skill -d ~/.claude/skills/
   ```
 
 **3. Run it**
